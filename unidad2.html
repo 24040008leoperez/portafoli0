@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 2 – Portafolio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+:root{--azul:#0d6efd;--azul-oscuro:#0a58ca;--azul-claro:#64b5f6;--blanco:#fff;--negro:#111;}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;}
+body{background:#f8f9fa;color:var(--negro);overflow-x:hidden;animation:fadeInPage .7s ease-out both;}
+@keyframes fadeInPage{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatP{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+@keyframes shimmer{0%{left:-100%}100%{left:100%}}
+
+/* NAVBAR */
+.navbar{background:var(--azul-oscuro)!important;padding:13px 0;box-shadow:0 2px 10px rgba(0,0,0,.15);transition:box-shadow .3s;}
+.navbar.scrolled{box-shadow:0 5px 25px rgba(13,110,253,.3);}
+.navbar-brand{font-weight:700;color:var(--blanco)!important;display:flex;align-items:center;gap:10px;text-decoration:none;transition:transform .3s;}
+.navbar-brand:hover{transform:scale(1.05);}
+
+/* PAGE */
+.page-wrap{max-width:960px;margin:0 auto;padding:36px 24px 80px;}
+.unit-title{font-size:clamp(1.4rem,3.5vw,1.9rem);font-weight:800;color:var(--azul-oscuro);margin-bottom:10px;animation:cardIn .8s ease-out both;}
+.unit-divider{height:4px;width:80px;background:linear-gradient(to right,var(--azul),var(--azul-claro));border-radius:4px;margin-bottom:20px;animation:cardIn .8s .1s ease-out both;}
+.unit-desc{color:#555;font-size:1rem;line-height:1.7;margin-bottom:30px;animation:cardIn .8s .15s ease-out both;}
+hr{border:none;height:2px;background:linear-gradient(to right,var(--azul),var(--azul-claro),transparent);opacity:.3;margin:28px 0;}
+
+/* SECTION HEADERS */
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;animation:cardIn .7s .2s ease-out both;}
+.section-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--azul),var(--azul-claro));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0;box-shadow:0 4px 12px rgba(13,110,253,.3);}
+.section-header h4{margin:0;font-size:1.15rem;font-weight:700;color:var(--azul-oscuro);}
+
+/* LIST ITEMS */
+ul.items-list{padding:0;list-style:none;}
+ul.items-list li{margin-bottom:14px;}
+ul.items-list li:nth-child(1){animation:slideInLeft .5s .15s ease-out both;}
+ul.items-list li:nth-child(2){animation:slideInLeft .5s .25s ease-out both;}
+ul.items-list li:nth-child(3){animation:slideInLeft .5s .35s ease-out both;}
+ul.items-list li:nth-child(4){animation:slideInLeft .5s .45s ease-out both;}
+ul.items-list li:nth-child(5){animation:slideInLeft .5s .55s ease-out both;}
+
+ul.items-list li a{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--blanco);
+    border-left:5px solid var(--azul);
+    padding:17px 22px;border-radius:12px;
+    color:var(--negro);font-weight:600;text-decoration:none;
+    box-shadow:0 3px 14px rgba(0,0,0,.07);
+    transition:all .3s cubic-bezier(.175,.885,.32,1.275);
+    position:relative;overflow:hidden;
+}
+ul.items-list li a .shine{
+    position:absolute;top:0;left:-100%;width:60%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+    transform:skewX(-20deg);transition:none;
+}
+ul.items-list li a:hover .shine{animation:shimmer .6s ease-out;}
+ul.items-list li a .link-arrow{opacity:0;transform:translateX(-8px);transition:all .3s;color:var(--azul);font-size:1.2rem;flex-shrink:0;}
+ul.items-list li a:hover{transform:translateY(-7px) scale(1.01);box-shadow:0 16px 32px rgba(13,110,253,.16);border-left-color:var(--azul-claro);color:var(--azul-oscuro);}
+ul.items-list li a:hover .link-arrow{opacity:1;transform:translateX(0);}
+ul.items-list li a:active{transform:scale(.97);}
+
+/* MODAL */
+.modal-header{background:linear-gradient(135deg,var(--azul),#1e88e5)!important;color:#fff;border-bottom:none;padding:20px 24px;}
+.modal-title{font-weight:700;font-size:1.05rem;}
+.modal-content{border:none;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.22);}
+.modal-body{padding:28px;}
+.modal-footer{border-top:1px solid rgba(0,0,0,.07);padding:16px 24px;}
+.btn-cerrar{background:var(--azul-oscuro);color:#fff;border:none;border-radius:9px;padding:9px 24px;font-weight:600;transition:all .3s;cursor:pointer;}
+.btn-cerrar:hover{background:var(--azul);transform:translateY(-2px);box-shadow:0 6px 18px rgba(13,110,253,.3);}
+
+/* CONTENT CARDS (inside modals) */
+.content-card{background:#fff;border-radius:14px;padding:22px 24px;border:1px solid rgba(0,0,0,.07);box-shadow:0 4px 16px rgba(0,0,0,.06);margin-bottom:16px;transition:transform .3s,box-shadow .3s;}
+.content-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.1);}
+.cc-title{color:var(--azul);font-weight:700;font-size:1rem;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+
+/* TABLES */
+.table{border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.07);}
+.table thead th{background:linear-gradient(135deg,var(--azul),var(--azul-oscuro));color:#fff;border:none;font-weight:600;}
+.table-striped tbody tr:nth-of-type(odd){background:rgba(13,110,253,.04);}
+
+/* TAGS */
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600;}
+
+/* PARTICLES */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;}
+.particle{position:absolute;border-radius:50%;}
+
+@media(max-width:768px){
+    .unit-title{font-size:1.3rem;}
+    .page-wrap{padding:24px 16px 60px;}
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<nav class="navbar" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-arrow-left-circle-fill" style="font-size:1.3rem;"></i> Volver al Portafolio</a>
+  </div>
+</nav>
+<div style="height:68px;"></div>
+<div class="page-wrap">
+  <h2 class="unit-title">Unidad 2: Implementación de API</h2>
+  <div class="unit-divider"></div>
+  <p class="unit-desc">En esta unidad se estudia el consumo de APIs, métodos HTTP y el manejo de datos en formato JSON.</p>
+  <hr>
+
+  <div class="section-header">
+    <div class="section-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+    <h4>Investigaciones</h4>
+  </div>
+  <ul class="items-list">
+    <li><a href="#" data-bs-toggle="modal" data-bs-target="#modalGeo"><span class="shine"></span><span>Geolocalización</span><span class="link-arrow"><i class="bi bi-arrow-right-circle-fill"></i></span></a></li>
+    <li><a href="#" data-bs-toggle="modal" data-bs-target="#modalRedes"><span class="shine"></span><span>Redes Sociales</span><span class="link-arrow"><i class="bi bi-arrow-right-circle-fill"></i></span></a></li>
+    <li><a href="#" data-bs-toggle="modal" data-bs-target="#modalBD"><span class="shine"></span><span>Bases de Datos</span><span class="link-arrow"><i class="bi bi-arrow-right-circle-fill"></i></span></a></li>
+    <li><a href="#" data-bs-toggle="modal" data-bs-target="#modalOnline"><span class="shine"></span><span>Plataformas On-Line</span><span class="link-arrow"><i class="bi bi-arrow-right-circle-fill"></i></span></a></li>
+    <li><a href="#" data-bs-toggle="modal" data-bs-target="#modalStreaming"><span class="shine"></span><span>Plataformas Streaming</span><span class="link-arrow"><i class="bi bi-arrow-right-circle-fill"></i></span></a></li>
+  </ul>
+  <hr>
+
+  <div class="section-header">
+    <div class="section-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+    <h4>Prácticas</h4>
+  </div>
+  <ul class="items-list">
+    <li><a href="practicas/U2/practica1.html"><span class="shine"></span><span>Práctica – Consumo de API REST</span><span class="link-arrow"><i class="bi bi-arrow-right-circle-fill"></i></span></a></li>
+  </ul>
+</div>
+
+<!-- Modal Geo -->
+<div class="modal fade" id="modalGeo" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">📍 Geolocalización</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <div class="content-card"><div class="cc-title"><i class="bi bi-info-circle-fill"></i> ¿Qué es?</div><p>La <strong>geolocalización</strong> identifica la ubicación aproximada de un dispositivo (latitud/longitud) usando GPS, Wi-Fi, red móvil o IP. Se usa para servicios basados en ubicación (LBS).</p></div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-diagram-2-fill"></i> Fuentes y datos</div>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="p-3 rounded h-100" style="background:#f0f6ff;border-left:4px solid #0d6efd;"><h6>🧭 Fuentes</h6><ul class="small mb-0"><li><strong>GPS:</strong> alta precisión, exteriores</li><li><strong>Wi-Fi:</strong> interiores, redes cercanas</li><li><strong>Torres celulares:</strong> menor precisión</li><li><strong>IP:</strong> solo ciudad/región</li></ul></div></div>
+        <div class="col-md-6"><div class="p-3 rounded h-100" style="background:#f0f6ff;border-left:4px solid #64b5f6;"><h6>🧩 Datos que devuelve</h6><ul class="small mb-0"><li>Latitud y longitud</li><li>Precisión (radio en metros)</li><li>Altitud (opcional)</li><li>Velocidad y dirección</li><li>Timestamp</li></ul></div></div>
+      </div>
+    </div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-table"></i> Comparación de métodos</div>
+      <div class="table-responsive"><table class="table table-striped table-bordered mb-0"><thead><tr><th>Método</th><th>Precisión</th><th>Mejor en</th></tr></thead><tbody><tr><td>GPS</td><td><span class="badge bg-success">Alta</span></td><td>Exteriores</td></tr><tr><td>Wi-Fi</td><td><span class="badge bg-primary">Media/Alta</span></td><td>Interiores</td></tr><tr><td>Red móvil</td><td><span class="badge bg-warning text-dark">Media/Baja</span></td><td>Con cobertura celular</td></tr><tr><td>IP</td><td><span class="badge bg-secondary">Baja</span></td><td>Estimación general</td></tr></tbody></table></div>
+    </div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-shield-lock-fill"></i> Privacidad y buenas prácticas</div><ul class="mb-0"><li>Pedir permiso <strong>solo cuando sea necesario</strong></li><li>Explicar claramente para qué se usará la ubicación</li><li>Guardar la ubicación con cuidado (dato sensible)</li><li>Usar la <strong>precisión mínima</strong> que la app necesita</li></ul></div>
+  </div>
+  <div class="modal-footer"><button class="btn-cerrar" data-bs-dismiss="modal">Cerrar</button></div>
+</div></div></div>
+
+<!-- Modal Redes -->
+<div class="modal fade" id="modalRedes" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">📱 Redes Sociales</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <div class="content-card"><div class="cc-title"><i class="bi bi-info-circle-fill"></i> ¿Qué son?</div><p>Plataformas digitales que permiten crear perfiles, compartir contenido y comunicarse mediante publicaciones, mensajería y comunidades.</p></div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-diagram-2-fill"></i> Elementos y algoritmos</div>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="p-3 rounded" style="background:#f0f6ff;border-left:4px solid #0d6efd;"><h6>🔹 Elementos principales</h6><ul class="small mb-0"><li>Perfil: datos, foto, biografía</li><li>Feed: contenido recomendado</li><li>Interacciones: likes, comentarios</li><li>Mensajes: chat, grupos</li></ul></div></div>
+        <div class="col-md-6"><div class="p-3 rounded" style="background:#f0f6ff;border-left:4px solid #64b5f6;"><h6>⚙️ ¿Cómo decide qué mostrar?</h6><ul class="small mb-0"><li>Intereses y temas que gustan</li><li>Historial de interacciones</li><li>Tiempo de visualización</li><li>Relación con el autor</li></ul></div></div>
+      </div>
+    </div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-table"></i> Funcionalidades comunes</div>
+      <div class="table-responsive"><table class="table table-striped table-bordered mb-0"><thead><tr><th>Funcionalidad</th><th>Para qué sirve</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Publicaciones</td><td>Compartir contenido</td><td>Foto, texto, video</td></tr><tr><td>Reacciones</td><td>Medir interés</td><td>❤️ Like</td></tr><tr><td>Mensajería</td><td>Comunicación privada</td><td>Chats, grupos</td></tr><tr><td>Hashtags</td><td>Organizar por tema</td><td>#programación</td></tr></tbody></table></div>
+    </div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-shield-lock-fill"></i> Seguridad</div><ul class="mb-0"><li>Evitar publicar datos sensibles</li><li>Cuidado con phishing y suplantación</li><li>Activar <strong>2FA</strong> (doble verificación)</li></ul><div class="alert alert-info mt-3 mb-0"><strong>En proyectos web:</strong> se pueden integrar redes sociales con OAuth (login con Google/Facebook).</div></div>
+  </div>
+  <div class="modal-footer"><button class="btn-cerrar" data-bs-dismiss="modal">Cerrar</button></div>
+</div></div></div>
+
+<!-- Modal BD -->
+<div class="modal fade" id="modalBD" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">🗄️ Bases de Datos</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <div class="content-card"><div class="cc-title"><i class="bi bi-info-circle-fill"></i> ¿Qué son?</div><p>Sistemas que almacenan información de forma organizada para consultar, insertar, actualizar y eliminar datos de forma eficiente, gestionados por un SGBD.</p></div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-diagram-2-fill"></i> Tipos principales</div>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="p-3 rounded h-100" style="background:#f0f6ff;border-left:4px solid #0d6efd;"><h6>✅ Relacionales (SQL)</h6><ul class="small mb-0"><li>Datos en <strong>tablas</strong> (filas/columnas)</li><li>Relaciones con <strong>llaves</strong> PK/FK</li><li>Consultas con SQL</li><li>Ejemplos: MySQL, PostgreSQL</li></ul></div></div>
+        <div class="col-md-6"><div class="p-3 rounded h-100" style="background:#f0f6ff;border-left:4px solid #64b5f6;"><h6>⚡ NoSQL</h6><ul class="small mb-0"><li>Modelos flexibles: documentos, grafos</li><li>Escala muy bien horizontalmente</li><li>Ejemplos: MongoDB, Redis</li><li>Útil cuando los datos cambian de forma</li></ul></div></div>
+      </div>
+    </div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-table"></i> Conceptos clave</div>
+      <div class="table-responsive"><table class="table table-striped table-bordered mb-0"><thead><tr><th>Concepto</th><th>Descripción</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Tabla</td><td>Estructura que guarda registros</td><td>Usuarios, Productos</td></tr><tr><td>Llave primaria (PK)</td><td>Identificador único</td><td>id_usuario</td></tr><tr><td>Llave foránea (FK)</td><td>Conecta tablas entre sí</td><td>pedido.id_usuario</td></tr><tr><td>Índice</td><td>Acelera búsquedas</td><td>Índice por correo</td></tr></tbody></table></div>
+    </div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-shield-lock-fill"></i> Buenas prácticas</div><ul class="mb-0"><li><strong>Prepared statements</strong> para evitar SQL Injection</li><li>Validar datos de entrada</li><li>Hacer <strong>backups</strong> periódicos</li><li>Usar índices en columnas de búsqueda frecuente</li></ul></div>
+  </div>
+  <div class="modal-footer"><button class="btn-cerrar" data-bs-dismiss="modal">Cerrar</button></div>
+</div></div></div>
+
+<!-- Modal Online -->
+<div class="modal fade" id="modalOnline" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">🌐 Plataformas On-Line</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <div class="content-card"><div class="cc-title"><i class="bi bi-info-circle-fill"></i> ¿Qué son?</div><p>Sistemas accesibles por Internet que ofrecen servicios digitales (educación, compras, productividad). Funcionan con arquitectura cliente-servidor y suelen estar en la nube.</p></div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-layers-fill"></i> Arquitectura básica</div>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="text-center p-3 rounded" style="background:#f0f6ff;"><i class="bi bi-window text-primary fs-3 d-block mb-2"></i><h6>Frontend</h6><p class="small mb-0">HTML, CSS, JS. Lo que ve el usuario.</p></div></div>
+        <div class="col-md-4"><div class="text-center p-3 rounded" style="background:#f0f6ff;"><i class="bi bi-gear-fill text-primary fs-3 d-block mb-2"></i><h6>Backend</h6><p class="small mb-0">PHP, Node, Java. Lógica y seguridad.</p></div></div>
+        <div class="col-md-4"><div class="text-center p-3 rounded" style="background:#f0f6ff;"><i class="bi bi-database-fill text-primary fs-3 d-block mb-2"></i><h6>Base de datos</h6><p class="small mb-0">Guarda usuarios, productos, historial.</p></div></div>
+      </div>
+    </div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-shield-lock-fill"></i> Seguridad básica</div><ul class="mb-0"><li><strong>HTTPS</strong> para cifrar datos</li><li>Contraseñas con <strong>hash</strong></li><li>Evitar ataques: XSS, CSRF, inyecciones SQL</li><li>Limitar intentos de login</li></ul><div class="alert alert-success mt-3 mb-0"><strong>Ejemplo real:</strong> Un sistema escolar online maneja alumnos, materias y calificaciones con roles admin/maestro/alumno.</div></div>
+  </div>
+  <div class="modal-footer"><button class="btn-cerrar" data-bs-dismiss="modal">Cerrar</button></div>
+</div></div></div>
+
+<!-- Modal Streaming -->
+<div class="modal fade" id="modalStreaming" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">🎬 Plataformas Streaming</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <div class="content-card"><div class="cc-title"><i class="bi bi-info-circle-fill"></i> ¿Qué es el streaming?</div><p>Entrega contenido (video/audio) por Internet en tiempo real o bajo demanda, sin descargar todo el archivo. La calidad se adapta automáticamente según la conexión.</p></div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-diagram-2-fill"></i> Tipos y tecnología</div>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="p-3 rounded" style="background:#f0f6ff;border-left:4px solid #0d6efd;"><h6>📺 Tipos</h6><ul class="small mb-0"><li><strong>VOD:</strong> ver cuando quieras (catálogo)</li><li><strong>Live:</strong> transmisión en vivo</li><li><strong>Audio:</strong> música y podcasts</li></ul></div></div>
+        <div class="col-md-6"><div class="p-3 rounded" style="background:#f0f6ff;border-left:4px solid #64b5f6;"><h6>🚀 ¿Qué lo hace rápido?</h6><ul class="small mb-0"><li><strong>CDN:</strong> servidores cercanos al usuario</li><li><strong>Buffer:</strong> precarga para evitar cortes</li><li><strong>Bitrate adaptativo:</strong> cambia calidad según la red</li></ul></div></div>
+      </div>
+    </div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-table"></i> Conceptos técnicos</div>
+      <div class="table-responsive"><table class="table table-striped table-bordered mb-0"><thead><tr><th>Concepto</th><th>¿Qué significa?</th><th>Impacto</th></tr></thead><tbody><tr><td>Buffering</td><td>Precargar contenido</td><td>Menos pausas</td></tr><tr><td>Latencia</td><td>Retraso en eventos en vivo</td><td>Se nota en live</td></tr><tr><td>CDN</td><td>Distribución global de contenido</td><td>Mejor velocidad</td></tr><tr><td>Bitrate adaptativo</td><td>Calidad variable</td><td>Evita cortes</td></tr></tbody></table></div>
+    </div>
+    <div class="content-card"><div class="cc-title"><i class="bi bi-list-ul"></i> Ventajas y desventajas</div>
+      <div class="row"><div class="col-md-6"><div class="alert alert-success small mb-0"><ul class="mb-0"><li>Acceso inmediato desde cualquier dispositivo</li><li>Calidad adaptable</li><li>Gran catálogo sin almacenamiento local</li></ul></div></div><div class="col-md-6"><div class="alert alert-warning small mb-0"><ul class="mb-0"><li>Consume muchos datos móviles</li><li>Depende de buena conexión</li><li>Posibles cortes si hay saturación</li></ul></div></div></div>
+    </div>
+  </div>
+  <div class="modal-footer"><button class="btn-cerrar" data-bs-dismiss="modal">Cerrar</button></div>
+</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    // Navbar scroll
+    window.addEventListener('scroll',()=>{
+        document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40);
+    });
+    // Partículas flotantes de fondo
+    const pc=document.getElementById('particles');
+    for(let i=0;i<18;i++){
+        const d=document.createElement('div');
+        const s=Math.random()*16+5;
+        d.className='particle';
+        d.style.cssText=`width:${s}px;height:${s}px;background:rgba(13,110,253,${(Math.random()*.1+.03).toFixed(2)});left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation:floatP ${Math.random()*13+9}s ease-in-out infinite;animation-delay:${Math.random()*7}s;`;
+        pc.appendChild(d);
+    }
+});
+</script>
+</body>
+</html>
